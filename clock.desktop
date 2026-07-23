@@ -1,0 +1,5 @@
+[Desktop Entry]
+Name=Clock
+Comment=An analogue and digital clock, with a month calendar
+Exec=clock
+Categories=Utility;Clock;

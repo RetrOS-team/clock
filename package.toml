@@ -1,0 +1,53 @@
+[package]
+id = "clock"
+name = "Clock"
+version = "0.1.0"
+authors = ["RetrOS"]
+description = "An analogue and digital clock, with a month calendar."
+kind = "lua"
+entry = "src/main.lua"
+
+[permissions]
+# None. The time comes from the API, which every package may read, and the clipboard
+# needs none by design.
+
+[window]
+default_width = 240
+default_height = 240
+resizable = true
+
+[settings]
+category = "Accessories"
+title = "Clock"
+
+[[settings.option]]
+key = "hour_format"
+type = "enum"
+choices = ["12", "24"]
+default = "24"
+label = "Hour format"
+help = "Whether the digital line reads 14:05 or 2:05 PM."
+
+[[settings.option]]
+key = "default_view"
+type = "enum"
+choices = ["clock", "calendar"]
+default = "clock"
+label = "Opens showing"
+help = "Which of the two views the window starts on."
+
+[[settings.option]]
+key = "show_seconds"
+type = "bool"
+default = "true"
+label = "Show seconds"
+help = "Draws the second hand and the seconds in the digital line."
+
+[[settings.option]]
+key = "utc_offset"
+type = "int"
+default = "0"
+min = -720
+max = 840
+label = "Offset from UTC (minutes)"
+help = "The API reports UTC only, with no timezone call in any language, so local time has to be stated here. 60 is CET, -300 is EST."
